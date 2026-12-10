@@ -118,6 +118,7 @@
 {"id": "Bulletin", "synonyms": ["Bulletin der Bundesregierung", "Bulletin des Presse- und Informationsamtes der Bundesregierung"]}
 {"id": "BulletinIP", "synonyms": ["Bulletin interparlementaire", "Bulletin interparlementaire. Organe officiel de l’Union Interparlementaire"]}
 {"id": "BUND", "synonyms": ["BUND", "Bund für Umwelt und Naturschutz Deutschland"]}
+{"id": "BundAnz", "synonyms": ["BAnz", "Bundesanzeiger"]}
 {"id": "BundGA", "synonyms": ["BGA", "Bundesgesundheitsamt"]}
 {"id": "BuReg", "synonyms": ["BReg", "Bundeskabinett", "Bundesregierung", "Bundesregierung der Bundesrepublik Deutschland"]}
 {"id": "BVA", "synonyms": ["BVA", "Bundesverwaltungsamt"]}
