@@ -667,6 +667,17 @@ ex:BamS a skos:Concept ;
   skos:note "Erläuterungen können jetzt hier stehen."@de .
 
 
+ex:BAnz a skos:Concept ;
+  skos:prefLabel "Bundesanzeiger"@de ;
+  skos:altLabel "BAnz"@de ;
+  skos:notation "news"^^fpv:entityType ;
+ ex:useInSynonymList "true"^^xsd:boolean ;
+  skos:exactMatch <https://d-nb.info/gnd/4146927-6> ;
+  skos:closeMatch <https://de.wikipedia.org/wiki/Bundesanzeiger> ;
+  skos:note "Erläuterungen können jetzt hier stehen."@de .
+  # nur in bibliographischen Angaben verwendet.
+
+
 ex:BArch a skos:Concept ;
   skos:prefLabel "Bundesarchiv"@de ;
   skos:altLabel "BArch"@de ;
@@ -1015,6 +1026,17 @@ ex:BfV a skos:Concept ;
  ex:useInSynonymList "true"^^xsd:boolean ;
   skos:exactMatch <https://d-nb.info/gnd/2120343-X> ;
   skos:closeMatch <https://de.wikipedia.org/wiki/Bundesamt_f%C3%BCr_Verfassungsschutz> ;
+  skos:note "Erläuterungen können jetzt hier stehen."@de .
+
+
+ex:BGA a skos:Concept ;
+  skos:prefLabel "Bundesgesundheitsamt"@de ;
+  skos:altLabel "BGA"@de ;
+  skos:notation "org"^^fpv:entityType ;
+ ex:useInSynonymList "true"^^xsd:boolean ;
+  skos:exactMatch <https://d-nb.info/gnd/2028941-8> ;
+  skos:exactMatch <https://d-nb.info/gnd/2116108-2> ;
+  skos:closeMatch <https://de.wikipedia.org/wiki/Bundesgesundheitsamt> ;
   skos:note "Erläuterungen können jetzt hier stehen."@de .
 
 
@@ -1454,7 +1476,7 @@ ex:BoulZ a skos:Concept ;
   skos:closeMatch <https://d-nb.info/014050420> ;
   skos:closeMatch <https://de.wikipedia.org/wiki/B.Z.> ;
   skos:note "Erläuterungen können jetzt hier stehen."@de .
-  # ID möglichst ändern in BZ (BZ dafür ändern in BerZeit).
+  # ID ggf. ändern in BZ (BZ dafür ändern in BerZeit).
 
 
 ex:BP a skos:Concept ;
@@ -1536,6 +1558,19 @@ ex:BRat a skos:Concept ;
  ex:useInSynonymList "false"^^xsd:boolean ;
   skos:exactMatch <https://d-nb.info/gnd/5054695-8> ;
   skos:closeMatch <https://de.wikipedia.org/wiki/Bundesrat_(Deutschland)> ;
+  skos:note "Erläuterungen können jetzt hier stehen."@de .
+
+
+ex:BReg a skos:Concept ;
+  skos:prefLabel "Bundesregierung"@de ;
+  skos:altLabel "Bundesregierung der Bundesrepublik Deutschland"@de ;
+  skos:altLabel "Bundeskabinett"@de ;
+  skos:altLabel "BReg"@de ;
+  skos:notation "org"^^fpv:entityType ;
+ ex:useInSynonymList "true"^^xsd:boolean ;
+  skos:exactMatch <https://d-nb.info/gnd/2028808-6> ;
+  skos:exactMatch <https://d-nb.info/gnd/2117038-1> ;
+  skos:closeMatch <https://de.wikipedia.org/wiki/Bundesregierung_(Deutschland)> ;
   skos:note "Erläuterungen können jetzt hier stehen."@de .
 
 
@@ -1634,7 +1669,7 @@ ex:BTPraesidium a skos:Concept ;
   skos:note "Erläuterungen können jetzt hier stehen."@de .
 
 
-ex:Bulletin a skos:Concept ;
+ex:BulletinBPA a skos:Concept ;
   skos:prefLabel "Bulletin des Presse- und Informationsamtes der Bundesregierung"@de ;
   skos:altLabel "Bulletin der Bundesregierung"@de ;
   skos:notation "news"^^fpv:entityType ;
@@ -1654,7 +1689,7 @@ ex:BulletinEG a skos:Concept ;
   skos:closeMatch <https://d-nb.info/010015264> ;
   skos:note "Erläuterungen können jetzt hier stehen."@de .
   # 1968-1993.
-  # auch in einem Protokolltext verwendet (mglw. falsch). auch bibliographische Angaben mglw. teils falsch (statt Bulletin hiervor).
+  # auch in einem Protokolltext verwendet (mglw. falsch). auch bibliographische Angaben mglw. teils falsch (statt BulletinBPA).
 
 
 ex:BulletinIP a skos:Concept ;
@@ -1677,50 +1712,6 @@ ex:BUND a skos:Concept ;
   skos:note "Erläuterungen können jetzt hier stehen."@de .
 
 
-ex:BundAnz a skos:Concept ;
-  skos:prefLabel "Bundesanzeiger"@de ;
-  skos:altLabel "BAnz"@de ;
-  skos:notation "news"^^fpv:entityType ;
- ex:useInSynonymList "true"^^xsd:boolean ;
-  skos:exactMatch <https://d-nb.info/gnd/4146927-6> ;
-  skos:closeMatch <https://de.wikipedia.org/wiki/Bundesanzeiger> ;
-  skos:note "Erläuterungen können jetzt hier stehen."@de .
-  # nur in bibliographischen Angaben verwendet.
-
-
-ex:BundGA a skos:Concept ;
-  skos:prefLabel "Bundesgesundheitsamt"@de ;
-  skos:altLabel "BGA"@de ;
-  skos:notation "org"^^fpv:entityType ;
- ex:useInSynonymList "true"^^xsd:boolean ;
-  skos:exactMatch <https://d-nb.info/gnd/2028941-8> ;
-  skos:exactMatch <https://d-nb.info/gnd/2116108-2> ;
-  skos:closeMatch <https://de.wikipedia.org/wiki/Bundesgesundheitsamt> ;
-  skos:note "Erläuterungen können jetzt hier stehen."@de .
-
-
-ex:BuReg a skos:Concept ;
-  skos:prefLabel "Bundesregierung"@de ;
-  skos:altLabel "Bundesregierung der Bundesrepublik Deutschland"@de ;
-  skos:altLabel "Bundeskabinett"@de ;
-  skos:altLabel "BReg"@de ;
-  skos:notation "org"^^fpv:entityType ;
- ex:useInSynonymList "true"^^xsd:boolean ;
-  skos:exactMatch <https://d-nb.info/gnd/2028808-6> ;
-  skos:exactMatch <https://d-nb.info/gnd/2117038-1> ;
-  skos:closeMatch <https://de.wikipedia.org/wiki/Bundesregierung_(Deutschland)> ;
-  skos:note "Erläuterungen können jetzt hier stehen."@de .
-
-
-ex:BuVer a skos:Concept ;
-  skos:prefLabel "Bundesversammlung"@de ;
-  skos:notation "org"^^fpv:entityType ;
- ex:useInSynonymList "false"^^xsd:boolean ;
-  skos:exactMatch <https://d-nb.info/gnd/2171986-X> ;
-  skos:closeMatch <https://de.wikipedia.org/wiki/Bundesversammlung_(Deutschland)> ;
-  skos:note "Erläuterungen können jetzt hier stehen."@de .
-
-
 ex:BVA a skos:Concept ;
   skos:prefLabel "Bundesverwaltungsamt"@de ;
   skos:altLabel "BVA"@de ;
@@ -1740,8 +1731,17 @@ ex:BvD a skos:Concept ;
   skos:exactMatch <https://d-nb.info/gnd/30571-6> ;
   skos:closeMatch <https://de.wikipedia.org/wiki/Bund_der_Vertriebenen> ;
   skos:note "Erläuterungen können jetzt hier stehen."@de .
-  # 1951-1957
+  # 1951-1957.
   # siehe auch BdV.
+
+
+ex:BVer a skos:Concept ;
+  skos:prefLabel "Bundesversammlung"@de ;
+  skos:notation "org"^^fpv:entityType ;
+ ex:useInSynonymList "false"^^xsd:boolean ;
+  skos:exactMatch <https://d-nb.info/gnd/2171986-X> ;
+  skos:closeMatch <https://de.wikipedia.org/wiki/Bundesversammlung_(Deutschland)> ;
+  skos:note "Erläuterungen können jetzt hier stehen."@de .
 
 
 ex:BVerfG a skos:Concept ;
@@ -1766,7 +1766,7 @@ ex:BVerwG a skos:Concept ;
   skos:note "Erläuterungen können jetzt hier stehen."@de .
 
 
-ex:BVFrauen a skos:Concept ;
+ex:BVF a skos:Concept ;
   skos:prefLabel "Berufsverband der Frauenärzte"@de ;
   skos:altLabel "BVF"@de ;
   skos:notation "org"^^fpv:entityType ;
@@ -1815,20 +1815,21 @@ ex:BZ a skos:Concept ;
   skos:closeMatch <https://d-nb.info/014328984> ;
   skos:closeMatch <https://de.wikipedia.org/wiki/Berliner_Zeitung> ;
   skos:note "Erläuterungen können jetzt hier stehen."@de .
-  # ID ggf. ändern, vgl. B.Z.
+  # ID ggf. ändern in BerZeit (BoulZ dafür ändern in BZ).
 
 
 
 #  C
 
 
-ex:Cap a skos:Concept ;
+ex:Capital a skos:Concept ;
   skos:prefLabel "Capital"@de ;
   skos:notation "news"^^fpv:entityType ;
  ex:useInSynonymList "false"^^xsd:boolean ;
   skos:exactMatch <https://d-nb.info/gnd/4465694-4> ;
   skos:closeMatch <https://de.wikipedia.org/wiki/Capital_(Deutschland)> ;
   skos:note "Erläuterungen können jetzt hier stehen."@de .
+  # bisher nicht verwendet.
 
 
 ex:CBS a skos:Concept ;
@@ -1851,7 +1852,7 @@ ex:CDA a skos:Concept ;
   skos:note "Erläuterungen können jetzt hier stehen."@de .
 
 
-ex:CDApp a skos:Concept ;
+ex:CDA-NL a skos:Concept ;
   skos:prefLabel "Christen-Democratisch Appèl"@nl ;
   skos:altLabel "CDA"@nl ;
   skos:notation "pol"^^fpv:entityType ;
@@ -1859,18 +1860,6 @@ ex:CDApp a skos:Concept ;
   skos:exactMatch <https://d-nb.info/gnd/62128-6> ;
   skos:closeMatch <https://de.wikipedia.org/wiki/Christen-Democratisch_App%C3%A8l> ;
   skos:note "Erläuterungen können jetzt hier stehen."@de .
-
-
-ex:CdE a skos:Concept ;
-  skos:prefLabel "Europarat"@de ;
-  skos:altLabel "Council of Europe"@en ;
-  skos:altLabel "Counseil de l’Europe"@fr ;
-  skos:notation "org"^^fpv:entityType ;
- ex:useInSynonymList "true"^^xsd:boolean ;
-  skos:exactMatch <https://d-nb.info/gnd/36821-0> ;
-  skos:closeMatch <https://de.wikipedia.org/wiki/Europarat> ;
-  skos:note "Erläuterungen können jetzt hier stehen."@de .
-  # ID eher: EURat.
 
 
 ex:CdS a skos:Concept ;
@@ -1897,10 +1886,9 @@ ex:CDU a skos:Concept ;
   skos:altLabel "CDU"@de ;
   skos:notation "pol"^^fpv:entityType ;
  ex:useInSynonymList "true"^^xsd:boolean ;
-  skos:exactMatch <https://d-nb.info/gnd/1010501-3> ;
+  skos:exactMatch <https://d-nb.info/gnd/7230-8> ;
   skos:closeMatch <https://de.wikipedia.org/wiki/Christlich_Demokratische_Union_Deutschlands> ;
   skos:note "Erläuterungen können jetzt hier stehen."@de .
-  # Klären: GND verweis auf die CDU in der DDR, Wikipedia auf die gesamtdeutsche Partei.
 
 
 ex:CDUCSUFraktionBT a skos:Concept ;
@@ -1936,7 +1924,7 @@ ex:CEMT a skos:Concept ;
   skos:exactMatch <https://d-nb.info/gnd/4616346-3> ;
   skos:closeMatch <https://de.wikipedia.org/wiki/Europ%C3%A4ische_Verkehrsministerkonferenz> ;
   skos:note "Erläuterungen können jetzt hier stehen."@de .
-  # ID evtl. anpassen (bisher auf fr abgestellt).
+  # bisher nicht verwendet.
 
 
 ex:CFP a skos:Concept ;
@@ -1967,15 +1955,6 @@ ex:CGD a skos:Concept ;
   skos:notation "org"^^fpv:entityType ;
  ex:useInSynonymList "true"^^xsd:boolean ;
   skos:closeMatch <https://de.wikipedia.org/wiki/Christliche_Gewerkschaft_Deutschlands> ;
-  skos:note "Erläuterungen können jetzt hier stehen."@de .
-
-
-ex:ChiTri a skos:Concept ;
-  skos:prefLabel "Chicago Tribune"@en ;
-  skos:notation "news"^^fpv:entityType ;
- ex:useInSynonymList "false"^^xsd:boolean ;
-  skos:exactMatch <https://d-nb.info/gnd/4793005-6> ;
-  skos:closeMatch <https://de.wikipedia.org/wiki/Chicago_Tribune> ;
   skos:note "Erläuterungen können jetzt hier stehen."@de .
 
 
@@ -2107,12 +2086,12 @@ ex:COPCON a skos:Concept ;
 ex:CSA a skos:Concept ;
   skos:prefLabel "Christlich-Soziale Arbeitnehmerschaft"@de ;
   skos:altLabel "CSA"@de ;
+  skos:altLabel "Arbeitnehmer-Union"@de ;
   skos:notation "pol"^^fpv:entityType ;
  ex:useInSynonymList "true"^^xsd:boolean ;
   skos:exactMatch <https://d-nb.info/gnd/1091317-8> ;
   skos:closeMatch <https://de.wikipedia.org/wiki/Arbeitnehmer-Union> ;
   skos:note "Erläuterungen können jetzt hier stehen."@de .
-  # heute: Arbeitnehmer-Union.
 
 
 ex:CSP a skos:Concept ;
@@ -2135,7 +2114,7 @@ ex:CSU a skos:Concept ;
   skos:note "Erläuterungen können jetzt hier stehen."@de .
 
 
-ex:CSU-LandesgruppeBT a skos:Concept ;
+ex:CSULandesgruppeBT a skos:Concept ;
   skos:prefLabel "CSU-Landesgruppe"@de ;
   skos:notation "pol"^^fpv:entityType ;
  ex:useInSynonymList "false"^^xsd:boolean ;
@@ -3612,6 +3591,17 @@ ex:EuropaUnion a skos:Concept ;
  ex:useInSynonymList "false"^^xsd:boolean ;
   skos:exactMatch <https://d-nb.info/gnd/2009664-1> ;
   skos:closeMatch <https://de.wikipedia.org/wiki/Europa-Union_Deutschland> ;
+  skos:note "Erläuterungen können jetzt hier stehen."@de .
+
+
+ex:Europarat a skos:Concept ;
+  skos:prefLabel "Europarat"@de ;
+  skos:altLabel "Council of Europe"@en ;
+  skos:altLabel "Conseil de l’Europe"@fr ;
+  skos:notation "org"^^fpv:entityType ;
+ ex:useInSynonymList "true"^^xsd:boolean ;
+  skos:exactMatch <https://d-nb.info/gnd/36821-0> ;
+  skos:closeMatch <https://de.wikipedia.org/wiki/Europarat> ;
   skos:note "Erläuterungen können jetzt hier stehen."@de .
 
 
