@@ -45,6 +45,7 @@
 {"id": "BAG", "synonyms": ["BAG", "Bundesarbeitsgericht"]}
 {"id": "BAMF", "synonyms": ["BAMF", "Bundesamt für Migration und Flüchtlinge"]}
 {"id": "BamS", "synonyms": ["BamS", "Bild am Sonntag"]}
+{"id": "BAnz", "synonyms": ["BAnz", "Bundesanzeiger"]}
 {"id": "BArch", "synonyms": ["BArch", "Bundesarchiv"]}
 {"id": "BASF", "synonyms": ["BASF", "Badische Anilin- und Sodafabrik"]}
 {"id": "BaslerAZ", "synonyms": ["Abend-Zeitung, Basel", "Basler AZ", "Basler Arbeiter-Zeitung"]}
@@ -73,6 +74,7 @@
 {"id": "BfG", "synonyms": ["Bank für Gemeinwirtschaft", "BfG"]}
 {"id": "BFH", "synonyms": ["BFH", "Bundesfinanzhof"]}
 {"id": "BfV", "synonyms": ["BfV", "Bundesamt für Verfassungsschutz", "Verfassungsschutz"]}
+{"id": "BGA", "synonyms": ["BGA", "Bundesgesundheitsamt"]}
 {"id": "BGH", "synonyms": ["BGH", "Bundesgerichtshof"]}
 {"id": "BGS", "synonyms": ["BGS", "Bundesgrenzschutz"]}
 {"id": "BHE", "synonyms": ["BHE", "Block der Heimatvertriebenen und Entrechteten"]}
@@ -110,28 +112,25 @@
 {"id": "BpB", "synonyms": ["BpB", "Bundeszentrale für politische Bildung"]}
 {"id": "BPK", "synonyms": ["BPK", "Bundespressekonferenz"]}
 {"id": "BPrA", "synonyms": ["BPrA", "Bundespräsidialamt"]}
+{"id": "BReg", "synonyms": ["BReg", "Bundeskabinett", "Bundesregierung", "Bundesregierung der Bundesrepublik Deutschland"]}
 {"id": "BRH", "synonyms": ["BRH", "Bundesrechnungshof"]}
 {"id": "BRRH", "synonyms": ["BRH", "Bund der Ruhestandsbeamten, Rentner und Hinterbliebenen"]}
 {"id": "BSB", "synonyms": ["BSB", "Bayerische Staatsbibliothek"]}
 {"id": "BStU", "synonyms": ["BStU", "Der/Die Bundesbeauftragte für die Unterlagen des Staatssicherheitsdienstes der ehemaligen Deutschen Demokratischen Republik"]}
 {"id": "BTParlA", "synonyms": ["Parlamentsarchiv", "Parlamentsarchiv des Deutschen Bundestages"]}
-{"id": "Bulletin", "synonyms": ["Bulletin der Bundesregierung", "Bulletin des Presse- und Informationsamtes der Bundesregierung"]}
+{"id": "BulletinBPA", "synonyms": ["Bulletin der Bundesregierung", "Bulletin des Presse- und Informationsamtes der Bundesregierung"]}
 {"id": "BulletinIP", "synonyms": ["Bulletin interparlementaire", "Bulletin interparlementaire. Organe officiel de l’Union Interparlementaire"]}
 {"id": "BUND", "synonyms": ["BUND", "Bund für Umwelt und Naturschutz Deutschland"]}
-{"id": "BundAnz", "synonyms": ["BAnz", "Bundesanzeiger"]}
-{"id": "BundGA", "synonyms": ["BGA", "Bundesgesundheitsamt"]}
-{"id": "BuReg", "synonyms": ["BReg", "Bundeskabinett", "Bundesregierung", "Bundesregierung der Bundesrepublik Deutschland"]}
 {"id": "BVA", "synonyms": ["BVA", "Bundesverwaltungsamt"]}
 {"id": "BvD", "synonyms": ["Bund der vertriebenen Deutschen", "Bund vertriebener Deutscher", "BvD"]}
 {"id": "BVerfG", "synonyms": ["BVerfG", "Bundesverfassungsgericht"]}
 {"id": "BVerwG", "synonyms": ["BVerwG", "Bundesverwaltungsgericht"]}
-{"id": "BVFrauen", "synonyms": ["BVF", "Berufsverband der Frauenärzte"]}
+{"id": "BVF", "synonyms": ["BVF", "Berufsverband der Frauenärzte"]}
 {"id": "BVG", "synonyms": ["BVG", "Berliner Verkehrsbetriebe"]}
 {"id": "BVP", "synonyms": ["BVP", "Bayerische Volkspartei"]}
 {"id": "CBS", "synonyms": ["CBS", "Columbia Broadcasting System"]}
 {"id": "CDA", "synonyms": ["CDA", "Christlich-Demokratische Arbeitnehmerschaft Deutschlands"]}
-{"id": "CDApp", "synonyms": ["CDA", "Christen-Democratisch Appèl"]}
-{"id": "CdE", "synonyms": ["Council of Europe", "Counseil de l’Europe", "Europarat"]}
+{"id": "CDA-NL", "synonyms": ["CDA", "Christen-Democratisch Appèl"]}
 {"id": "CDS", "synonyms": ["CDS", "Centre des démocrates sociaux"]}
 {"id": "CDU", "synonyms": ["CDU", "Christlich-Demokratische Union Deutschlands"]}
 {"id": "CDUCSUFraktionBT", "synonyms": ["Bundestagsfraktion der CDU/CSU", "CDU/CSU-Bundestagsfraktion", "CDU/CSU-Fraktion im Deutschen Bundestag"]}
@@ -151,7 +150,7 @@
 {"id": "COCOM", "synonyms": ["COCOM", "Coordinating Committee for East West Trade Policy", "Coordinating Committee for Multilateral Export Controls", "Koordinierungskomittee für den Ost-West-Handel", "Koordinierungskomittee für multilaterale Ausfuhrkontrollen"]}
 {"id": "Comisco", "synonyms": ["Arbeitsgemeinschaft Internationaler Sozialistenkonferenzen", "Comisco", "Committee of the International Socialist Conferences"]}
 {"id": "COPCON", "synonyms": ["COPCON", "Comando Operacional do Continente"]}
-{"id": "CSA", "synonyms": ["CSA", "Christlich-Soziale Arbeitnehmerschaft"]}
+{"id": "CSA", "synonyms": ["Arbeitnehmer-Union", "CSA", "Christlich-Soziale Arbeitnehmerschaft"]}
 {"id": "CSP", "synonyms": ["CSP", "Christlich-Soziale Partei"]}
 {"id": "CSU", "synonyms": ["CSU", "Christlich-Soziale Union in Bayern"]}
 {"id": "CSV", "synonyms": ["CSV", "Christlich-Soziale Volkspartei", "Chrëschtlech Sozial Vollekspartei", "Parti Chrétien Social"]}
@@ -261,6 +260,7 @@
 {"id": "EUREKA", "synonyms": ["EUREKA", "European Research Coordination Agency"]}
 {"id": "EuRH", "synonyms": ["EuRH", "Europäischer Rechnungshof"]}
 {"id": "EUROCONTROL", "synonyms": ["EUROCONTROL", "Europäische Organisation für Flugsicherung", "Europäische Organisation zur Sicherung der Luftfahrt"]}
+{"id": "Europarat", "synonyms": ["Conseil de l’Europe", "Council of Europe", "Europarat"]}
 {"id": "EurZBeruf", "synonyms": ["CEDEFOP", "Centre Européen pour le Développement de la Formation Professionelle", "European Centre for the Development of Vocational Training", "Europäisches Zentrum für die Förderung der Berufsbildung"]}
 {"id": "EVG", "synonyms": ["EVG", "Europäische Verteidigungsgemeinschaft"]}
 {"id": "EVKOMM", "synonyms": ["EVKOMM", "Evangelische Kommentare", "Evangelische Kommentare. Monatsschrift zum Zeitgeschehen in Kirche und Gesellschaft"]}
