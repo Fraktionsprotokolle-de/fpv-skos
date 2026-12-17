@@ -8965,6 +8965,13 @@ ex:Xin a skos:Concept ;
   skos:note "Erläuterungen können jetzt hier stehen."@de .
 
 
+ex:xy_term a skos:Concept ;
+  skos:prefLabel "Platzhalter"@de ;
+  skos:notation "org"^^fpv:entityType ;
+ ex:useInSynonymList "false"^^xsd:boolean ;
+  skos:note "Dieser Eintrag dient als Platzhalter für noch nicht angelegte Schlagwörter."@de .
+
+
 
 #  Y
 
