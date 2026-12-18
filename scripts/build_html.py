@@ -502,6 +502,50 @@ input[type="search"]:focus {
   display: inline-flex;
 }
 
+.search-scope {
+  display: none;
+  margin-top: 0.45rem;
+  padding: 0.35rem 0.55rem;
+  background: var(--kg-primary-tint);
+  border: 1px solid #d5e0c2;
+  border-left: 3px solid var(--kg-primary);
+  border-radius: 3px;
+  font-size: 0.78rem;
+  color: #2f3b1e;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+}
+
+.search-scope.visible {
+  display: flex;
+}
+
+.search-scope-text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.search-scope button {
+  flex-shrink: 0;
+  border: 0;
+  background: transparent;
+  color: var(--kg-primary);
+  font-family: inherit;
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 0.1rem 0.25rem;
+  border-radius: 2px;
+}
+
+.search-scope button:hover {
+  background: rgba(77, 115, 16, 0.12);
+  color: var(--kg-primary-hover);
+}
+
 /* Toggle switch: Alle Konzepte anzeigen */
 
 .toggle-row {
@@ -1137,6 +1181,10 @@ input[type="search"]:focus {
   margin: 1.2rem auto;
 }
 
+.empty-state-action {
+  margin-top: 0.85rem;
+}
+
 /* -------------------------------------------------------------------------
    Detail Page Content
    ------------------------------------------------------------------------- */
@@ -1694,6 +1742,10 @@ index_parts = [f"""<!DOCTYPE html>
         <input id="q" type="search" placeholder="Begriff oder ID suchen\u2009\u2026" aria-label="Vokabular durchsuchen" oninput="applyFilters()">
         <button id="search-clear" type="button" class="search-clear" aria-label="Suche leeren" onclick="clearSearch()">\u00d7</button>
       </div>
+      <div id="search-scope" class="search-scope" aria-live="polite">
+        <span id="search-scope-text" class="search-scope-text"></span>
+        <button type="button" onclick="clearScope()">Alle</button>
+      </div>
       <label class="toggle-row" for="toggle-all">
         <span class="toggle-label">Alle Konzepte anzeigen</span>
         <span class="toggle-switch">
@@ -1816,6 +1868,19 @@ function setActiveControls() {{
   }});
   const toggleEl = document.getElementById("toggle-all");
   if (toggleEl) toggleEl.checked = showAll;
+
+  const input = document.getElementById("q");
+  const scopeEl = document.getElementById("search-scope");
+  const scopeText = document.getElementById("search-scope-text");
+  if (activeType !== "all") {{
+    const label = typeLabels[activeType] || activeType;
+    if (input) input.placeholder = `In \u00bb${{label}}\u00ab suchen\u2009\u2026`;
+    if (scopeText) scopeText.textContent = `Suche in: ${{label}}`;
+    if (scopeEl) scopeEl.classList.add("visible");
+  }} else {{
+    if (input) input.placeholder = "Begriff oder ID suchen\u2009\u2026";
+    if (scopeEl) scopeEl.classList.remove("visible");
+  }}
 }}
 
 function renderChips(q) {{
@@ -1824,7 +1889,7 @@ function renderChips(q) {{
   const parts = [];
   if (activeType !== "all") {{
     const label = typeLabels[activeType] || activeType;
-    parts.push(`<span class="filter-chip">${{label}} <button type="button" aria-label="Kategorie entfernen" onclick="setType('all')">\u00d7</button></span>`);
+    parts.push(`<span class="filter-chip">${{label}} <button type="button" aria-label="Kategorie entfernen" onclick="clearScope()">\u00d7</button></span>`);
   }}
   if (activeLetter !== null) {{
     parts.push(`<span class="filter-chip">Buchstabe ${{activeLetter}} <button type="button" aria-label="Buchstabe entfernen" onclick="clearLetter()">\u00d7</button></span>`);
@@ -1856,15 +1921,17 @@ function applyFilters() {{
 
   setActiveControls();
 
-  // Always compute available letters for current type + search (ignoring activeLetter)
+  // Compute available letters for current type + search, and total query matches across all categories
   const items = document.querySelectorAll(".concept");
   const lettersAvailable = {{}};
   const visibleByLetter = {{}};
   let shown = 0;
+  let globalQueryMatches = 0;
 
   items.forEach(item => {{
-    const typeOk = (activeType === "all") || (item.dataset.type === activeType);
     const queryOk = !q || item.dataset.search.includes(q);
+    if (queryOk) globalQueryMatches += 1;
+    const typeOk = (activeType === "all") || (item.dataset.type === activeType);
     if (typeOk && queryOk) {{
       lettersAvailable[item.dataset.letter] = true;
     }}
@@ -1897,8 +1964,25 @@ function applyFilters() {{
   if (overviewEl) overviewEl.style.display = "none";
   if (listEl) listEl.classList.toggle("visible", shown > 0);
   if (toolbarEl) toolbarEl.classList.add("visible");
-  if (emptyEl) emptyEl.style.display = shown === 0 ? "block" : "none";
   if (topEl) topEl.style.display = shown > 8 ? "block" : "none";
+
+  if (emptyEl) {{
+    if (shown === 0) {{
+      const escQ = rawQ.replace(/</g, "&lt;");
+      if (q && (activeType !== "all" || activeLetter !== null) && globalQueryMatches > 0) {{
+        const scopeName = activeType !== "all" ? `\u00bb${{typeLabels[activeType] || activeType}}\u00ab` : `Buchstabe ${{activeLetter}}`;
+        const hitWord = globalQueryMatches === 1 ? "Treffer" : "Treffer";
+        emptyEl.innerHTML =
+          `<div>Keine Treffer f\u00fcr <strong>\u00bb${{escQ}}\u00ab</strong> in ${{scopeName}} \u2014 im gesamten Vokabular gibt es <strong>${{globalQueryMatches}} ${{hitWord}}</strong>.</div>` +
+          `<div class="empty-state-action"><button type="button" class="btn-primary-soft" onclick="searchInAll()">Im gesamten Vokabular suchen</button></div>`;
+      }} else {{
+        emptyEl.textContent = "Keine passenden Konzepte gefunden.";
+      }}
+      emptyEl.style.display = "block";
+    }} else {{
+      emptyEl.style.display = "none";
+    }}
+  }}
 
   const countEl = document.getElementById("result-count");
   if (countEl) {{
@@ -1910,10 +1994,24 @@ function applyFilters() {{
 
 function setType(type) {{
   activeType = type;
-  if (activeLetter !== null) {{
-    // Keep letter only if it still has entries for this type
-    activeLetter = null;
+  activeLetter = null;
+  if (type === "all") {{
+    const hasQ = document.getElementById("q").value.trim().length > 0;
+    showAll = !hasQ;
+  }} else {{
+    showAll = false;
   }}
+  applyFilters();
+}}
+
+function clearScope() {{
+  activeType = "all";
+  applyFilters();
+}}
+
+function searchInAll() {{
+  activeType = "all";
+  activeLetter = null;
   applyFilters();
 }}
 
@@ -1925,6 +2023,7 @@ function selectLetter(letter) {{
       return;
     }}
   }}
+  showAll = false;
   activeLetter = (activeLetter === letter) ? null : letter;
   applyFilters();
   window.scrollTo({{ top: 0, behavior: "smooth" }});
@@ -1947,7 +2046,10 @@ function clearSearch() {{
 function toggleShowAll(checked) {{
   showAll = Boolean(checked);
   if (showAll) {{
+    activeType = "all";
     activeLetter = null;
+    const input = document.getElementById("q");
+    if (input) input.value = "";
   }}
   applyFilters();
 }}
