@@ -701,6 +701,10 @@ input[type="search"]:focus {
   color: var(--kg-primary);
 }
 
+.type-nav button.type-empty {
+  opacity: 0.42;
+}
+
 /* Minimalist A-Z navigation in sidebar */
 
 .az-nav {
@@ -1921,16 +1925,21 @@ function applyFilters() {{
 
   setActiveControls();
 
-  // Compute available letters for current type + search, and total query matches across all categories
+  // Compute available letters, per-category counts for current search, and total query matches
   const items = document.querySelectorAll(".concept");
   const lettersAvailable = {{}};
   const visibleByLetter = {{}};
+  const countsByType = {{}};
   let shown = 0;
   let globalQueryMatches = 0;
 
   items.forEach(item => {{
     const queryOk = !q || item.dataset.search.includes(q);
-    if (queryOk) globalQueryMatches += 1;
+    if (queryOk) {{
+      globalQueryMatches += 1;
+      const t = item.dataset.type;
+      if (t) countsByType[t] = (countsByType[t] || 0) + 1;
+    }}
     const typeOk = (activeType === "all") || (item.dataset.type === activeType);
     if (typeOk && queryOk) {{
       lettersAvailable[item.dataset.letter] = true;
@@ -1942,6 +1951,14 @@ function applyFilters() {{
       shown += 1;
       visibleByLetter[item.dataset.letter] = true;
     }}
+  }});
+
+  document.querySelectorAll(".type-nav button").forEach(btn => {{
+    const t = btn.dataset.type;
+    const cnt = (t === "all") ? globalQueryMatches : (countsByType[t] || 0);
+    const countSpan = btn.querySelector(".type-nav-count");
+    if (countSpan) countSpan.textContent = cnt;
+    btn.classList.toggle("type-empty", Boolean(q) && cnt === 0 && t !== activeType);
   }});
 
   document.querySelectorAll(".letter-group").forEach(grp => {{
